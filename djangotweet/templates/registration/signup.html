@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form method="POST" action="{% url 'tweetapp:signup' %}">
+    <div class="container" style="max-width: 500px; margin-top: 50px;">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            {{ field.label_tag }}
+            {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Signup</button>
+    </div>
+</form>
+
+{% endblock %}

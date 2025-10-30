@@ -1,0 +1,26 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual env
+venv/
+.env/
+.venv/
+env/
+
+# Django stuff
+*.log
+staticfiles/
+media/
+local_settings.py
+**/migrations/__pycache__/
+**/migrations/*.pyc
+
+# DB (public repo ise DB'yi paylaşma)
+db.sqlite3
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store

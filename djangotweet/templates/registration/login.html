@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if user_is_authenticated %}
+<h2 style="padding: 10px;">Welcome {{user.username}}</h2>
+    {% else %}
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="container" style="max-width: 500px; margin-top:20px;">
+            {% for field in form %}
+              <div class="mb-3">
+                {{ field.label_tag }}
+                {{ field }}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Login</button>
+        </div>
+    </form>
+    
+    {% endif %}
+{% endblock %}
